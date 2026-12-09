@@ -138,3 +138,10 @@ h1, h2, h3 {
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Hero top accent */
+@keyframes heroSweep { 0% { left: -25%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes heroBeam { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+.hero-sweep { animation: heroSweep 5s ease-in-out infinite; }
+.hero-beam { animation: heroBeam 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-sweep, .hero-beam { animation: none; } }

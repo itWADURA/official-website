@@ -28,6 +28,10 @@ export const HeroTemplate: React.FC = () => {
     <section id="hero" className="relative overflow-hidden bg-white pb-16 pt-32 md:pt-40">
       {/* Background */}
       <div className="pointer-events-none absolute inset-0">
+        {/* Top accent: glowing line with a travelling light + soft beam */}
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2b7bb9]/40 to-transparent" />
+        <div className="hero-sweep absolute top-0 h-[2px] w-1/4 bg-gradient-to-r from-transparent via-[#ff7a1a] to-transparent" />
+        <div className="hero-beam absolute -top-10 left-1/2 h-72 w-[60%] -translate-x-1/2 bg-gradient-to-b from-[#8ccff0]/25 to-transparent blur-2xl" />
         <div className="absolute -left-24 top-10 h-[420px] w-[420px] rounded-full bg-[#8ccff0]/30 blur-[110px] animate-blob" />
         <div className="absolute -right-16 top-32 h-[380px] w-[380px] rounded-full bg-[#ff7a1a]/15 blur-[110px] animate-blob" />
         <div
@@ -39,20 +43,11 @@ export const HeroTemplate: React.FC = () => {
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12 lg:px-8">
         {/* Copy */}
         <div className="lg:col-span-6">
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 rounded-full border border-[#ff7a1a]/30 bg-[#fff3e8] px-4 py-1.5 text-xs font-semibold text-[#c2540a]"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#ff7a1a] animate-pulse" />
-            Websites &amp; software for growing businesses
-          </motion.span>
-
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08, duration: 0.6 }}
-            className="mt-6 text-[2.5rem] font-extrabold leading-[1.08] text-[#0b1b33] sm:text-6xl lg:text-[64px]"
+            className="text-[2.5rem] font-extrabold leading-[1.08] text-[#0b1b33] sm:text-6xl lg:text-[64px]"
           >
             We build the digital tools that help{" "}
             <span className="relative inline-block min-w-[3ch] align-bottom">
@@ -78,8 +73,8 @@ export const HeroTemplate: React.FC = () => {
             transition={{ delay: 0.16, duration: 0.6 }}
             className="mt-6 max-w-xl text-lg leading-relaxed text-[#5b6678]"
           >
-            From beautiful websites to custom billing systems and automation, itWADURA makes your business look
-            professional and run smoother, so you can focus on serving customers.
+            Websites that win trust, systems that save hours. We design and build the tools behind your business,
+            so you spend less time on admin and more time with customers.
           </motion.p>
 
           <motion.div
