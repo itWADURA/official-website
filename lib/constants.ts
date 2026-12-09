@@ -1,464 +1,289 @@
 export interface NavItem {
   name: string;
   href: string;
-  badge?: string;
 }
 
 export const NAV_LINKS: NavItem[] = [
-  { name: "Services", href: "#services" },
-  { name: "Solutions", href: "#solutions" },
-  { name: "Process", href: "#process" },
-  { name: "Tech Stack", href: "#stack" },
-  { name: "Work", href: "#work" },
-  { name: "Products", href: "#products" },
-  { name: "About", href: "#about" },
+  { name: "Services", href: "/#services" },
+  { name: "Our Work", href: "/#work" },
+  { name: "Industries", href: "/#industries" },
+  { name: "How It Works", href: "/#process" },
+  { name: "FAQ", href: "/#faq" },
 ];
 
-export interface ServiceDetail {
+export const HERO_WORDS = ["restaurants", "hotels", "villas", "salons", "shops", "jewellers"];
+
+export const BENEFITS = [
+  { icon: "target", title: "Built to bring customers", text: "Every page has one job: turn visitors into enquiries, bookings and sales." },
+  { icon: "palette", title: "Designed around your brand", text: "A look that feels like your business, never a copied template." },
+  { icon: "smartphone", title: "Perfect on every phone", text: "Most of your customers browse on mobile, so we design for it first." },
+  { icon: "life-buoy", title: "We stay after launch", text: "Updates, fixes and improvements from a team that knows your project." },
+] as const;
+
+export type OfferingId = "website" | "software" | "dashboard" | "automation";
+
+export interface Offering {
+  id: OfferingId;
+  tab: string;
+  title: string;
+  pitch: string;
+  points: string[];
+  /** Which contact-form service this maps to */
+  service: string;
+  /** id of a LIVE_PROJECTS entry shown as proof */
+  projectId?: string;
+}
+
+export const OFFERINGS: Offering[] = [
+  {
+    id: "website",
+    tab: "Websites & Online Stores",
+    title: "A website that wins you customers",
+    pitch: "Look credible the moment someone finds you, and make it effortless for them to call, book or buy.",
+    points: [
+      "Custom design that matches your brand",
+      "Enquiry, booking and WhatsApp buttons that convert",
+      "Online stores and product catalogues",
+      "Fast, mobile-friendly and easy to update",
+    ],
+    service: "Website Development",
+    projectId: "salon-sonali",
+  },
+  {
+    id: "software",
+    tab: "Business Software",
+    title: "Software that runs your shop for you",
+    pitch: "Replace notebooks and spreadsheets with a system for billing, stock and daily operations.",
+    points: [
+      "Point of sale and billing",
+      "Inventory and supplier tracking",
+      "QR ordering for restaurants and cafés",
+      "Sales reports you can trust",
+    ],
+    service: "Custom Software",
+    projectId: "ciamox",
+  },
+  {
+    id: "dashboard",
+    tab: "Dashboards & Reports",
+    title: "See your whole business at a glance",
+    pitch: "Turn scattered numbers into clear charts so you can make decisions with confidence.",
+    points: [
+      "Live charts and key figures",
+      "Compare costs, sales and performance over time",
+      "Clean views for phone and desktop",
+      "Built around the numbers you actually watch",
+    ],
+    service: "Custom Software",
+    projectId: "solar-analytics",
+  },
+  {
+    id: "automation",
+    tab: "Automation",
+    title: "Automation that gives you your time back",
+    pitch: "Let the repetitive work happen on its own, from order alerts to invoices and follow-ups.",
+    points: [
+      "Automatic WhatsApp and email notifications",
+      "Orders, stock and accounts kept in sync",
+      "Forms that go straight into your workflow",
+      "Smart assistants for common customer questions",
+    ],
+    service: "Business Automation",
+  },
+];
+
+export interface Industry {
   id: string;
-  index: string;
-  category: string;
-  title: string;
-  description: string;
-  ctaText: string;
-  badgeText: string;
-  items: string[];
-  metrics: {
-    label: string;
-    value: string;
-  };
+  label: string;
+  headline: string;
+  build: string[];
+  service: string;
+  projectId?: string;
 }
 
-export const SERVICES: ServiceDetail[] = [
+export const INDUSTRIES: Industry[] = [
   {
-    id: "web-development",
-    index: "01",
-    category: "SERVICE 01 — WEB DEVELOPMENT",
-    title: "Websites & Digital Experiences",
-    description:
-      "Create a strong digital presence with modern websites and web applications built around your brand, audience, and business objectives.",
-    ctaText: "Discover Web Development",
-    badgeText: "High-Performance Web",
-    items: [
-      "Corporate & Business Websites",
-      "High-Converting Landing Pages",
-      "E-Commerce & Storefront Solutions",
-      "Interactive Web Applications",
-      "Website Redesign & Modernization",
-      "API & Third-Party Integrations",
-      "Performance & SEO Optimization",
-      "Content Management Systems",
-    ],
-    metrics: {
-      label: "Lighthouse Performance",
-      value: "99/100 Average",
-    },
+    id: "restaurants",
+    label: "Restaurants & Cafés",
+    headline: "Fill more tables and run service smoothly",
+    build: ["A mouth-watering website with menu and reservations", "POS, stock control and QR table ordering", "Daily sales and waste reports"],
+    service: "Custom Software",
+    projectId: "ciamox",
   },
   {
-    id: "business-systems",
-    index: "02",
-    category: "SERVICE 02 — BUSINESS MANAGEMENT SYSTEMS",
-    title: "Business Management Software",
-    description:
-      "Manage your business more effectively with custom-built systems designed around your everyday operations, stock, and workflows.",
-    ctaText: "Discover Business Systems",
-    badgeText: "Core Operational Suite",
-    items: [
-      "Inventory Management & Stock Tracking",
-      "Point of Sale (POS) Systems",
-      "Order & Sales Lifecycle Tracking",
-      "Purchase & Supplier Management",
-      "Customer Relationship Management (CRM)",
-      "Real-Time Analytics & Reporting Dashboards",
-      "Role-Based Access & Audit Logging",
-      "Custom Internal Operations Platforms",
-    ],
-    metrics: {
-      label: "Operational Efficiency",
-      value: "Single Source of Truth",
-    },
+    id: "salons",
+    label: "Salons & Spas",
+    headline: "Get more bookings without the phone tag",
+    build: ["An elegant site with your services, team and gallery", "Online booking and WhatsApp enquiry buttons", "Reminders that reduce no-shows"],
+    service: "Website Development",
+    projectId: "salon-sonali",
   },
   {
-    id: "automation-ai",
-    index: "03",
-    category: "SERVICE 03 — AUTOMATION & AI",
-    title: "Automation & Intelligent Solutions",
-    description:
-      "Reduce repetitive work, connect your disparate systems, and introduce smarter workflows that improve everyday business operations.",
-    ctaText: "Discover Automation",
-    badgeText: "Intelligent Workflows",
-    items: [
-      "Business Workflow Automation",
-      "Cross-Platform API Integrations",
-      "Automated Order & Stock Notifications",
-      "Multi-Channel Data Synchronization",
-      "Intelligent Document Processing",
-      "AI-Powered Customer Assistants",
-      "Task Execution Agents",
-      "Custom Business Logic Pipelines",
-    ],
-    metrics: {
-      label: "Manual Effort Reduction",
-      value: "Autonomous Sync",
-    },
+    id: "jewellery",
+    label: "Jewellery & Luxury",
+    headline: "Show your craft the way it deserves",
+    build: ["A premium, image-led brand website", "Collections, bespoke enquiry and FAQ", "Private consultations booked over WhatsApp"],
+    service: "Website Development",
+    projectId: "stones-and-stories",
+  },
+  {
+    id: "retail",
+    label: "Shops & Retail",
+    headline: "Sell more and never lose track of stock",
+    build: ["An online store or product catalogue", "Billing, barcode scanning and stock alerts", "Reports for every branch in one place"],
+    service: "E-commerce",
+  },
+  {
+    id: "energy",
+    label: "Solar & Energy",
+    headline: "Make your numbers easy to understand",
+    build: ["Live monitoring dashboards", "Generation versus bill comparisons", "Customer-friendly reports"],
+    service: "Custom Software",
+    projectId: "solar-analytics",
+  },
+  {
+    id: "hotels",
+    label: "Hotels & Villas",
+    headline: "Turn visitors into guests and fill more rooms",
+    build: ["A stunning website with rooms, gallery and rates", "Direct booking and enquiry requests", "WhatsApp concierge for instant replies to guests", "Simple reports on enquiries and bookings"],
+    service: "Website Development",
+  },
+  {
+    id: "other",
+    label: "Something else",
+    headline: "If you run a business, we can help",
+    build: ["A website that builds trust", "Custom tools for the way you work", "Automation for the tasks you repeat"],
+    service: "Website Development",
   },
 ];
 
-export interface BusinessSolution {
-  id: string;
-  tabLabel: string;
-  title: string;
-  tagline: string;
-  description: string;
-  bulletPoints: string[];
-  visualMetric: string;
-  visualLabel: string;
-}
-
-export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
-  {
-    id: "digital-presence",
-    tabLabel: "Digital Presence",
-    title: "Establish a Credible, Conversion-Driven Brand Presence",
-    tagline: "Build a professional online presence through modern websites, landing pages, and e-commerce platforms.",
-    description:
-      "Your website is the primary storefront for your business. We engineer responsive, lightning-fast digital experiences that articulate your value proposition, build customer trust, and generate tangible inquiries.",
-    bulletPoints: [
-      "Custom responsive design tailored to your brand identity",
-      "Sub-second load times engineered with Next.js and modern caching",
-      "Conversion-optimized lead capture funnels and clear CTAs",
-      "Enterprise security and seamless content editing experience",
-    ],
-    visualMetric: "<1.0s",
-    visualLabel: "First Contentful Paint",
-  },
-  {
-    id: "inventory-operations",
-    tabLabel: "Inventory & Operations",
-    title: "Total Visibility Over Stock, Orders, and Suppliers",
-    tagline: "Organize products, manage stock, track sales, and improve operational visibility in one place.",
-    description:
-      "Eliminate spreadsheet chaos and human error. Our custom inventory and operational software provides real-time stock balances, low-stock warnings, purchase order reconciliation, and multi-location management.",
-    bulletPoints: [
-      "Real-time stock valuation and automatic low-stock notifications",
-      "Barcode scanning and multi-warehouse location tracking",
-      "End-to-end sales receipting and supplier invoice matching",
-      "Exportable financial reconciliations and executive dashboards",
-    ],
-    visualMetric: "100%",
-    visualLabel: "Stock Audit Precision",
-  },
-  {
-    id: "process-automation",
-    tabLabel: "Process Automation",
-    title: "Connect Your Tools and Eradicate Repetitive Tasks",
-    tagline: "Connect tools, automate repetitive processes, and reduce manual tasks across teams.",
-    description:
-      "Bridge the gaps between your billing, warehouse, messaging, and CRM tools. We build event-driven triggers that execute reliable actions in milliseconds without manual human intervention.",
-    bulletPoints: [
-      "Instant WhatsApp/SMS/Email notifications when orders are placed",
-      "Automated PDF invoice generation and ledger posting",
-      "Two-way synchronization between online storefronts and local inventory",
-      "Scheduled background jobs and daily operational health reports",
-    ],
-    visualMetric: "24/7",
-    visualLabel: "Uninterrupted Execution",
-  },
-  {
-    id: "custom-software",
-    tabLabel: "Custom Software",
-    title: "Tailored Engineering for Your Unique Business Model",
-    tagline: "Develop tailored software solutions built specifically for your unique operational requirements.",
-    description:
-      "Off-the-shelf software often forces you to change how your business operates. We engineer tailored portals, client dashboards, and proprietary systems designed specifically around your competitive edge.",
-    bulletPoints: [
-      "Architected with modern TypeScript, Node.js, and relational databases",
-      "Scalable database models with automated backups and encryption",
-      "Intuitive role-based permissions for staff, managers, and clients",
-      "Complete code ownership and continuous long-term support",
-    ],
-    visualMetric: "100%",
-    visualLabel: "Tailored Fit",
-  },
+export const HOW_STEPS = [
+  { step: "01", title: "Tell us your idea", text: "A free, friendly chat about your business and goals. No jargon, no pressure." },
+  { step: "02", title: "See the plan and design", text: "We send a clear proposal and a design preview so you know exactly what you are getting." },
+  { step: "03", title: "We build and refine", text: "We build it, test it on real devices and adjust until you are happy." },
+  { step: "04", title: "Launch and grow", text: "We take it live, show you how to use it and stay on hand for support and improvements." },
 ];
 
-export interface ProcessStage {
-  step: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  deliverables: string[];
-}
-
-export const PROCESS_STAGES: ProcessStage[] = [
+export const FAQS = [
   {
-    step: "01",
-    title: "DISCOVER",
-    subtitle: "Understanding your operational reality",
-    description:
-      "We begin by thoroughly understanding your business model, operational bottlenecks, user personas, and commercial targets. No line of code is written until requirements are crystal clear.",
-    deliverables: [
-      "Stakeholder Interview & Scope Alignment",
-      "System Architecture & Data Flow RFC",
-      "Project Roadmap & Defined Milestones",
-    ],
+    q: "How much does a website or system cost?",
+    a: "It depends on what you need. A simple business website is very different from a custom system. Tell us about your project and we will send a clear, no-surprise quote, usually after a short free call.",
   },
   {
-    step: "02",
-    title: "DESIGN & PLAN",
-    subtitle: "Architecting the experience & system",
-    description:
-      "We map wireframes, intuitive user flows, and interactive UI systems. Every interface is designed with clarity, speed, and real user adoption in mind.",
-    deliverables: [
-      "Component-Based Design System",
-      "Interactive Prototypes & UX Wireframes",
-      "Database Schema & API Specifications",
-    ],
+    q: "How long will it take?",
+    a: "Smaller websites can often be ready in a few weeks, while larger systems take longer. We agree a timeline with you before we start, so you always know what to expect.",
   },
   {
-    step: "03",
-    title: "BUILD & REFINE",
-    subtitle: "High-standard engineering & rigorous testing",
-    description:
-      "We build using modern, maintainable stacks — clean TypeScript, Next.js, and robust databases. Continuous reviews and testing ensure zero bugs and airtight reliability.",
-    deliverables: [
-      "Production-Grade Full Stack Implementation",
-      "Unit, Integration & Security Testing",
-      "Staging Environment Previews & Client Reviews",
-    ],
+    q: "Will it work well on mobile phones?",
+    a: "Yes. Everything we build is designed mobile-first and tested on real phones, tablets and computers.",
   },
   {
-    step: "04",
-    title: "LAUNCH & EVOLVE",
-    subtitle: "Smooth deployment & long-term value",
-    description:
-      "We deploy to modern edge infrastructure with automated CI/CD and comprehensive monitoring. We provide hands-on training, documentation, and continuous evolution.",
-    deliverables: [
-      "Zero-Downtime Production Deployment",
-      "Staff Training & System Documentation",
-      "Agreed Handover & Ongoing Support",
-    ],
-  },
-];
-
-export interface TechCategory {
-  title: string;
-  description: string;
-  technologies: {
-    name: string;
-    tag: string;
-  }[];
-}
-
-export const TECH_CATEGORIES: TechCategory[] = [
-  {
-    title: "Frontend Engineering",
-    description: "Modern, responsive, accessible interfaces built for fluid speed.",
-    technologies: [
-      { name: "Next.js 16", tag: "App Router" },
-      { name: "React 19", tag: "UI Library" },
-      { name: "TypeScript", tag: "Type Safety" },
-      { name: "Tailwind CSS v4", tag: "Styling" },
-      { name: "Framer Motion", tag: "Motion Design" },
-    ],
+    q: "Can I update the content myself?",
+    a: "Yes. We can build it so you can change text, photos and prices without a developer, and we will show you how.",
   },
   {
-    title: "Backend & Systems",
-    description: "Robust application servers and structured API architecture.",
-    technologies: [
-      { name: "Node.js", tag: "Runtime" },
-      { name: "Express.js", tag: "REST APIs" },
-      { name: "Python", tag: "Processing" },
-      { name: "REST & GraphQL", tag: "Protocols" },
-    ],
+    q: "Do you help after the website is live?",
+    a: "Yes. We can look after hosting, updates and new features, so you are never left on your own.",
   },
   {
-    title: "Databases & Storage",
-    description: "Reliable, ACID-compliant databases with low-latency caching.",
-    technologies: [
-      { name: "PostgreSQL", tag: "Relational" },
-      { name: "MySQL", tag: "Database" },
-      { name: "MongoDB", tag: "Document" },
-      { name: "Redis", tag: "In-Memory Cache" },
-    ],
-  },
-  {
-    title: "Automation & AI",
-    description: "Intelligent pipeline workflows and model integration.",
-    technologies: [
-      { name: "LangChain", tag: "Orchestration" },
-      { name: "LangGraph", tag: "Multi-Agent" },
-      { name: "AI APIs", tag: "LLM Integration" },
-      { name: "Workflow Tools", tag: "Automation" },
-      { name: "Vector DBs", tag: "Semantic Search" },
-    ],
-  },
-  {
-    title: "Infrastructure & DevOps",
-    description: "Containerized environments and dependable cloud deployments.",
-    technologies: [
-      { name: "Docker", tag: "Containers" },
-      { name: "Git & GitHub", tag: "Version Control" },
-      { name: "Vercel", tag: "Edge Hosting" },
-      { name: "Cloud Platforms", tag: "Infrastructure" },
-    ],
-  },
-];
-
-export interface ProjectConcept {
-  id: string;
-  title: string;
-  category: string;
-  badge: string;
-  status: string;
-  description: string;
-  technologies: string[];
-  features: string[];
-}
-
-export const PROJECT_CONCEPTS: ProjectConcept[] = [
-  {
-    id: "concept-website",
-    title: "Modern Business Website Concept",
-    category: "Web Development & Digital Experiences",
-    badge: "Concept Preview",
-    status: "Architectural Showcase",
-    description:
-      "A clean, light editorial digital presence concept designed for corporate service firms. Featuring responsive typography, interactive service calculators, and sub-second page loads.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    features: [
-      "Sub-second First Contentful Paint",
-      "Dynamic lead capture & qualification form",
-      "SEO-structured semantic schema markup",
-    ],
-  },
-  {
-    id: "concept-inventory",
-    title: "Inventory & POS Management Concept",
-    category: "Business Management Systems",
-    badge: "Concept Preview",
-    status: "Architectural Showcase",
-    description:
-      "An intuitive stock control and Point of Sale interface designed for wholesale and retail operations. Features real-time stock level monitoring, barcode scanning, and multi-location reordering.",
-    technologies: ["React", "Node.js", "PostgreSQL", "Tailwind CSS"],
-    features: [
-      "Automated low-stock alerts & reorder thresholds",
-      "Supplier order tracking & invoice reconciliation",
-      "Role-based cashier & manager authorization",
-    ],
-  },
-  {
-    id: "concept-automation",
-    title: "Order-to-Fulfillment Automation Concept",
-    category: "Automation & Intelligent Solutions",
-    badge: "Concept Preview",
-    status: "Architectural Showcase",
-    description:
-      "An automated workflow concept connecting customer orders directly with warehouse stock updates, customer WhatsApp confirmation notices, and accounting ledger entries.",
-    technologies: ["Node.js", "Webhook APIs", "Redis", "Cloud Workers"],
-    features: [
-      "Zero-latency webhook event dispatching",
-      "Automated customer receipt generation",
-      "Dead-letter queues and retry resilience",
-    ],
-  },
-  {
-    id: "concept-portal",
-    title: "Custom Client Service Portal Concept",
-    category: "Custom Software Development",
-    badge: "Concept Preview",
-    status: "Architectural Showcase",
-    description:
-      "A tailored self-service web application concept allowing clients to submit tickets, track job progress, approve milestones, and download deliverables with end-to-end security.",
-    technologies: ["Next.js App Router", "TypeScript", "PostgreSQL", "Docker"],
-    features: [
-      "Secure role-based authentication",
-      "Milestone-based progress tracker",
-      "Encrypted file sharing & digital signatures",
-    ],
-  },
-];
-
-export interface FutureProduct {
-  id: string;
-  name: string;
-  category: string;
-  tagline: string;
-  status: string;
-  description: string;
-  highlights: string[];
-}
-
-export const FUTURE_PRODUCTS: FutureProduct[] = [
-  {
-    id: "flow-desk",
-    name: "itWADURA Operations Suite",
-    category: "Business Operating System",
-    tagline: "Simplified inventory, sales, and billing for modern growing businesses.",
-    status: "In Research & Prototyping",
-    description:
-      "An accessible, zero-clutter business platform designed specifically for local and regional businesses seeking freedom from complicated enterprise software.",
-    highlights: ["Intuitive daily register", "Automated stock balance", "One-click invoice export"],
-  },
-  {
-    id: "connect-hub",
-    name: "itWADURA SyncBridge",
-    category: "Business Automation Engine",
-    tagline: "Plug-and-play workflow connections for common business tools.",
-    status: "Concept Exploration",
-    description:
-      "A lightweight automation connector that links everyday point-of-sale systems, messaging apps, and spreadsheets without demanding coding skills.",
-    highlights: ["Event triggers", "WhatsApp & SMS connectors", "Google Sheets synchronization"],
-  },
-];
-
-export interface BrandPrinciple {
-  number: string;
-  title: string;
-  description: string;
-}
-
-export const BRAND_PRINCIPLES: BrandPrinciple[] = [
-  {
-    number: "01",
-    title: "Business Understanding",
-    description:
-      "We focus on understanding the real operational challenge before proposing any technical solution. Technology should serve your business, not the other way around.",
-  },
-  {
-    number: "02",
-    title: "Purposeful Design",
-    description:
-      "We create intuitive experiences that are clean, practical, and enjoyable to use. We prioritize clarity and utility over unnecessary visual clutter.",
-  },
-  {
-    number: "03",
-    title: "Reliable Engineering",
-    description:
-      "We build maintainable, well-architected software using battle-tested modern development practices. Every line of code is structured for stability and long-term durability.",
-  },
-  {
-    number: "04",
-    title: "Continuous Innovation",
-    description:
-      "We actively explore new technologies and automation opportunities that provide genuine business value, keeping your operations ahead of the curve.",
+    q: "I already have a website. Can you improve it?",
+    a: "Absolutely. We can redesign it, speed it up and make it better at turning visitors into customers.",
   },
 ];
 
 export const CONTACT_SERVICES = [
-  "Website Development",
-  "E-commerce",
-  "Inventory Management",
-  "Custom Software",
-  "Business Automation",
-  "AI Solutions",
-  "Other",
-];
+  { value: "Website Development", label: "A website", hint: "Business site, landing page", icon: "globe" },
+  { value: "E-commerce", label: "An online store", hint: "Sell products online", icon: "shopping-bag" },
+  { value: "Custom Software", label: "Business software", hint: "POS, stock, dashboards", icon: "layout" },
+  { value: "Business Automation", label: "Automation", hint: "Save time on repeat tasks", icon: "zap" },
+  { value: "Not sure yet", label: "Not sure yet", hint: "Let's figure it out together", icon: "help" },
+] as const;
 
-export const CONTACT_BUDGET_TIERS = [
-  "To be discussed",
-  "Under $1,000",
-  "$1,000 – $5,000",
-  "$5,000 – $10,000",
-  "$10,000+",
+export const CONTACT_BUDGET_TIERS = ["Not sure yet", "Starter project", "Growing business", "Larger system"];
+
+export type PreviewKind = "pos" | "analytics" | "jewellery" | "salon";
+
+export interface LiveProject {
+  id: string;
+  name: string;
+  type: string;
+  domain: string;
+  url: string;
+  summary: string;
+  highlights: string[];
+  tags: string[];
+  preview: PreviewKind;
+  /** [from, to] gradient colours used for the card's preview stage */
+  accent: [string, string];
+  /** Optional real screenshot in /public/work */
+  image?: string;
+  /** What we delivered (factual, from the live site) */
+  delivered: string[];
+  /** Optional: fill in to show on the case-study page */
+  challenge?: string;
+  solution?: string;
+  result?: string;
+}
+
+export const LIVE_PROJECTS: LiveProject[] = [
+  {
+    id: "ciamox",
+    name: "Ciamox",
+    type: "Restaurant Software · Product",
+    domain: "ciamox.app",
+    url: "https://www.ciamox.app/",
+    summary:
+      "A complete restaurant system: Windows POS, inventory, QR mobile ordering and analytics, sold as a one-time purchase with a free trial and product site.",
+    highlights: ["POS & inventory", "QR mobile ordering", "Sales analytics", "Free-trial flow"],
+    tags: ["Software Product", "Web Platform", "POS"],
+    delivered: ["Product marketing website", "Pricing and one-time purchase flow", "Free-trial request form", "Instruction video hub"],
+    preview: "pos",
+    accent: ["#fff3e6", "#ffe0c2"],
+    image: "/work/ciamox.png",
+  },
+  {
+    id: "solar-analytics",
+    name: "Solar Analytics",
+    type: "Energy Dashboard · Web App",
+    domain: "solaredge.anujajay.com",
+    url: "https://solaredge.anujajay.com",
+    summary:
+      "A dark-mode solar monitoring dashboard that compares inverter generation against electricity bills, with live output gauges, billing-period totals and earnings, in one clear view.",
+    highlights: ["Live power gauge", "Inverter vs bill comparison", "Billing-period & earnings totals"],
+    tags: ["Web App", "Data Visualisation"],
+    delivered: ["Analytics dashboard web app", "Interactive bar and line charts", "Live output gauge and daily target", "Light and dark themes"],
+    preview: "analytics",
+    accent: ["#e8f6ff", "#cdeafb"],
+    image: "/work/solar-analytics.png",
+  },
+  {
+    id: "stones-and-stories",
+    name: "Stones & Stories with Oshadi",
+    type: "Jewellery Brand · Website",
+    domain: "stonesandstorieswithoshadi.com",
+    url: "https://stonesandstorieswithoshadi.com/",
+    summary:
+      "An elegant brand site for a Ceylon gemstone and jewellery house, with collections, bespoke services, FAQ and WhatsApp consultations.",
+    highlights: ["Collection galleries", "Bespoke enquiry", "WhatsApp booking"],
+    tags: ["Brand Website", "E-commerce Ready"],
+    delivered: ["Brand website design and build", "Collection galleries", "Bespoke enquiry and FAQ", "WhatsApp consultation booking"],
+    preview: "jewellery",
+    accent: ["#f3eefc", "#e2d8f8"],
+    image: "/work/stones-and-stories.png",
+  },
+  {
+    id: "salon-sonali",
+    name: "Salon Sonali",
+    type: "Beauty Studio · Website",
+    domain: "salon-sonali.vercel.app",
+    url: "https://salon-sonali.vercel.app/services",
+    summary:
+      "A luxury hair and beauty studio site with a filterable services menu, team, gallery and booking calls to action.",
+    highlights: ["Filterable services", "Team & gallery", "Booking CTA"],
+    tags: ["Business Website", "Booking"],
+    delivered: ["Business website design and build", "Filterable services menu", "Team and gallery pages", "Booking calls to action"],
+    preview: "salon",
+    accent: ["#fdeef3", "#fbd9e5"],
+    image: "/work/salon-sonali.png",
+  },
 ];

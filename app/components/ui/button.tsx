@@ -5,7 +5,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "accent" | "outline" | "ghost";
+  variant?: "primary" | "dark" | "secondary" | "accent" | "outline" | "ghost";
   size?: "sm" | "md" | "lg";
   href?: string;
   icon?: React.ReactNode;
@@ -33,7 +33,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles = {
       primary:
-        "bg-[#193b63] text-white hover:bg-[#122b49] active:scale-[0.98] shadow-sm hover:shadow-md",
+        "btn-cta text-white font-semibold active:scale-[0.98]",
+      dark:
+        "bg-[#0b1b33] text-white hover:bg-[#193b63] active:scale-[0.98] shadow-sm",
       secondary:
         "bg-white text-[#193b63] border border-[rgba(17,24,39,0.12)] hover:bg-[#f0f8fc] hover:border-[#8ccff0] active:scale-[0.98] shadow-sm",
       accent:

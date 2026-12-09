@@ -63,10 +63,42 @@ export async function POST(request: Request) {
       message: body.message.trim(),
     });
 
+    // Deliver the lead by email when configured (Resend). Set RESEND_API_KEY and CONTACT_TO_EMAIL.
+    const apiKey = process.env.RESEND_API_KEY;
+    const to = process.env.CONTACT_TO_EMAIL;
+    if (apiKey && to) {
+      const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+      const mail = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: process.env.CONTACT_FROM_EMAIL || "itWADURA Website <onboarding@resend.dev>",
+          to: [to],
+          reply_to: body.email.trim(),
+          subject: `New enquiry: ${body.service} from ${body.name.trim()}`,
+          html: `<h2>New website enquiry</h2>
+            <p><b>Name:</b> ${esc(body.name.trim())}</p>
+            <p><b>Business:</b> ${esc(body.businessName?.trim() || "Not provided")}</p>
+            <p><b>Email:</b> ${esc(body.email.trim())}</p>
+            <p><b>Phone:</b> ${esc(body.phone?.trim() || "Not provided")}</p>
+            <p><b>Service:</b> ${esc(body.service)}</p>
+            <p><b>Project size:</b> ${esc(body.budget || "Not sure yet")}</p>
+            <p><b>Message:</b><br/>${esc(body.message.trim()).replace(/\n/g, "<br/>")}</p>`,
+        }),
+      });
+      if (!mail.ok) {
+        console.error("[itWADURA_EMAIL_FAILED]:", mail.status, await mail.text());
+        return NextResponse.json(
+          { success: false, error: "We could not send your message. Please email us at deeghayuarandara12@gmail.com." },
+          { status: 502 }
+        );
+      }
+    }
+
     return NextResponse.json(
       {
         success: true,
-        message: "Thank you for reaching out. We have received your inquiry and will be in touch within 24 business hours.",
+        message: "Thank you for reaching out. We have received your inquiry and will reply within one business day.",
       },
       { status: 200 }
     );
