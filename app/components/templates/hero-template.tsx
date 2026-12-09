@@ -129,13 +129,13 @@ export const HeroTemplate: React.FC = () => {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 0.7 }}
-            className="relative mx-auto aspect-[5/4] w-full max-w-[640px]"
+            className="relative mx-auto aspect-[1/1] w-full max-w-[640px] sm:aspect-[5/4]"
           >
-            <Frame src="/work/stones-and-stories.png" domain="stonesandstories…" className="absolute left-0 top-[6%] w-[62%]" z={10} />
+            <Frame src="/work/stones-and-stories.png" domain="stonesandstories…" className="absolute left-0 top-[4%] w-[64%]" z={10} />
             <Frame src="/work/ciamox.png" domain="ciamox.app" className="absolute right-0 top-0 w-[58%]" z={30} />
-            <Frame src="/work/solar-analytics.png" domain="solar dashboard" className="absolute bottom-0 left-[14%] w-[64%]" z={50} />
+            <Frame src="/work/solar-analytics.png" domain="solar dashboard" className="absolute bottom-[8%] left-[10%] w-[72%] sm:bottom-0 sm:left-[14%] sm:w-[64%]" z={50} />
 
-            <div className="absolute -left-4 bottom-[22%] z-[70] animate-floaty rounded-2xl border border-white/60 bg-white/90 px-4 py-3 shadow-[0_20px_40px_-12px_rgba(11,27,51,0.35)] backdrop-blur" style={{ transform: "translateZ(70px)" }}>
+            <div className="absolute bottom-[1%] left-1 z-[70] animate-floaty rounded-2xl sm:-left-4 sm:bottom-[22%] border border-white/60 bg-white/90 px-3 py-2.5 shadow-[0_20px_40px_-12px_rgba(11,27,51,0.35)] backdrop-blur sm:px-4 sm:py-3" style={{ transform: "translateZ(70px)" }}>
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fff3e8] text-[#ff7a1a]"><BellRing className="h-4 w-4" /></span>
                 <div>
@@ -144,7 +144,7 @@ export const HeroTemplate: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div className="absolute -right-3 bottom-[10%] z-[70] animate-floaty-slow rounded-2xl border border-white/60 bg-white/90 px-4 py-3 shadow-[0_20px_40px_-12px_rgba(11,27,51,0.35)] backdrop-blur" style={{ transform: "translateZ(90px)" }}>
+            <div className="absolute bottom-[1%] right-1 z-[70] hidden animate-floaty-slow rounded-2xl sm:-right-3 sm:bottom-[10%] sm:block border border-white/60 bg-white/90 px-4 py-3 shadow-[0_20px_40px_-12px_rgba(11,27,51,0.35)] backdrop-blur" style={{ transform: "translateZ(90px)" }}>
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f0f8fc] text-[#2b7bb9]"><Boxes className="h-4 w-4" /></span>
                 <div>
@@ -158,7 +158,7 @@ export const HeroTemplate: React.FC = () => {
       </div>
 
       {/* Benefits row */}
-      <div className="relative mx-auto mt-20 max-w-7xl px-6 lg:px-8">
+      <div className="relative mx-auto mt-12 max-w-7xl px-6 sm:mt-20 lg:px-8">
         <div className="grid gap-px overflow-hidden rounded-3xl border border-[rgba(11,27,51,0.08)] bg-[rgba(11,27,51,0.08)] shadow-[0_20px_50px_-30px_rgba(11,27,51,0.25)] sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map((b) => {
             const Icon = ICONS[b.icon];
