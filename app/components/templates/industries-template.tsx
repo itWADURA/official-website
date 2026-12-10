@@ -29,6 +29,7 @@ export const IndustriesTemplate: React.FC = () => {
             <button
               key={i.id}
               onClick={() => setId(i.id)}
+              aria-pressed={i.id === id}
               className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-all ${
                 i.id === id
                   ? "border-transparent bg-[#0b1b33] text-white shadow-lg shadow-[#0b1b33]/20"

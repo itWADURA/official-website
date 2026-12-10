@@ -37,7 +37,7 @@ export const ServicesTemplate: React.FC = () => {
                 <button
                   key={item.id}
                   onClick={() => setActive(i)}
-                  onMouseEnter={() => setActive(i)}
+                  aria-pressed={on}
                   className={`group relative flex shrink-0 items-center gap-4 rounded-2xl border p-4 text-left transition-all lg:p-5 ${
                     on
                       ? "border-transparent bg-[#0b1b33] text-white shadow-[0_20px_40px_-20px_rgba(11,27,51,0.6)]"
