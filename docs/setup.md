@@ -35,7 +35,7 @@ Open [http://localhost:3000](http://localhost:3000). Copy `.env.example` to `.en
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical site URL for metadata, sitemap, and robots. Defaults to `https://www.itwadura.com`. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL for metadata, sitemap, and robots. Currently defaults to `https://itwadura.com`; the production domain redirects to `https://www.itwadura.com`. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp number in international format. WhatsApp links are hidden if unset. |
 | `RESEND_API_KEY` | Resend API key for enquiry email delivery. |
 | `CONTACT_TO_EMAIL` | Recipient for enquiry emails. |
