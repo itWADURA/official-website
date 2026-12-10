@@ -16,3 +16,9 @@ On 10 December 2026, the Vercel project environment-variable list returned no en
 ## Follow-up
 
 Confirm account access and ownership, configure appropriate availability and delivery-failure alerts, evaluate security headers against real functionality, and rehearse the rollback procedure. Production configuration changes require review of their effect and authorized access.
+
+## Enquiry rate-limit rollout
+
+An unpublished Vercel Firewall draft was staged for `POST /api/contact`: 30 requests per 60 seconds per IP per region, with log-only action. It has no effect until published. Before publishing, review the project, rule diff, plan eligibility, and pricing. Observe log-only traffic for legitimate shared-network usage before switching to enforcement; monitor false positives and adjust or disable the rule if needed. Region-specific counters are approximate protection, not a strict global limit. Do not publish or change this rule as part of a code merge without reviewing the live state.
+
+Vercel describes its Hobby plan as intended for personal, non-commercial use. Review whether the account's current plan is appropriate for this business website before relying on it for production: https://vercel.com/pricing.
