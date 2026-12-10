@@ -1,0 +1,19 @@
+name: Prepare release
+
+# Manual while the release process and required credentials are being validated.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          release-type: node
+          skip-github-release: true
