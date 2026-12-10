@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = LIVE_PROJECTS.find((x) => x.id === slug);
   if (!p) return {};
-  return { title: `${p.name} | Case Study | itWADURA`, description: p.summary };
+  return { title: `${p.name} | Case Study | itWADURA`, description: p.summary, alternates: { canonical: `/work/${p.id}` } };
 }
 
 export default async function CaseStudy({ params }: Props) {
