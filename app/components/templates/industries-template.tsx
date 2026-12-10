@@ -50,7 +50,7 @@ export const IndustriesTemplate: React.FC = () => {
             className="grid overflow-hidden rounded-[2rem] border border-[rgba(11,27,51,0.08)] bg-gradient-to-br from-[#fffaf5] via-white to-[#f0f8fc] shadow-[0_30px_70px_-40px_rgba(11,27,51,0.3)] md:grid-cols-5"
           >
             <div className="p-8 sm:p-12 md:col-span-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff3e8] px-3 py-1 text-xs font-semibold text-[#c2540a]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff3e8] px-3 py-1 text-xs font-semibold text-[#a83f00]">
                 <Sparkles className="h-3 w-3" /> Your solution
               </span>
               <h3 className="mt-4 text-3xl font-extrabold leading-tight text-[#0b1b33] sm:text-4xl">{ind.headline}</h3>
