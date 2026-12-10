@@ -18,7 +18,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = LIVE_PROJECTS.find((x) => x.id === slug);
   if (!p) return {};
-  return { title: `${p.name} | Case Study | itWADURA`, description: p.summary, alternates: { canonical: `/work/${p.id}` } };
+  const title = `${p.name} | Case Study | itWADURA`;
+  const url = `/work/${p.id}`;
+  return {
+    title,
+    description: p.summary,
+    alternates: { canonical: url },
+    openGraph: { title, description: p.summary, url, type: "website", siteName: "itWADURA" },
+  };
 }
 
 export default async function CaseStudy({ params }: Props) {

@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     description:
       "We design and build websites, business software and automation for restaurants, salons, shops and growing businesses.",
     type: "website",
+    url: "/",
     locale: "en_US",
     siteName: "itWADURA",
   },
