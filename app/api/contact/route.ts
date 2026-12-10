@@ -1,115 +1,77 @@
 import { NextResponse } from "next/server";
+import { CONTACT_BUDGET_TIERS, CONTACT_SERVICES } from "@/lib/constants";
 
-interface ContactInquiryPayload {
-  name: string;
-  businessName?: string;
-  email: string;
-  phone?: string;
-  service: string;
-  budget?: string;
-  message: string;
-}
+const MAX_BODY_BYTES = 16_384;
+const fallback = "Please email us at deeghayuarandara12@gmail.com.";
+const fail = (error: string, status: number) => NextResponse.json({ success: false, error }, { status });
+const escapeHtml = (value: string) => value.replace(/[&<>"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]!);
 
 export async function POST(request: Request) {
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return fail("Please send your enquiry as JSON.", 415);
+  }
+
+  let input: unknown;
   try {
-    const body: ContactInquiryPayload = await request.json();
-
-    // Required fields validation
-    if (!body.name || !body.name.trim()) {
-      return NextResponse.json(
-        { success: false, error: "Please enter your name." },
-        { status: 400 }
-      );
-    }
-
-    if (!body.email || !body.email.trim()) {
-      return NextResponse.json(
-        { success: false, error: "Please enter your email address." },
-        { status: 400 }
-      );
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(body.email)) {
-      return NextResponse.json(
-        { success: false, error: "Please provide a valid email address." },
-        { status: 400 }
-      );
-    }
-
-    if (!body.service || !body.service.trim()) {
-      return NextResponse.json(
-        { success: false, error: "Please select a service category." },
-        { status: 400 }
-      );
-    }
-
-    if (!body.message || !body.message.trim()) {
-      return NextResponse.json(
-        { success: false, error: "Please provide a brief description of your project." },
-        { status: 400 }
-      );
-    }
-
-    // Safely log the structured inquiry for internal triage
-    console.log("[itWADURA_INQUIRY_RECEIVED]:", {
-      timestamp: new Date().toISOString(),
-      name: body.name.trim(),
-      businessName: body.businessName?.trim() || "Not provided",
-      email: body.email.trim(),
-      phone: body.phone?.trim() || "Not provided",
-      service: body.service,
-      budget: body.budget || "To be discussed",
-      message: body.message.trim(),
-    });
-
-    // Deliver the lead by email when configured (Resend). Set RESEND_API_KEY and CONTACT_TO_EMAIL.
-    const apiKey = process.env.RESEND_API_KEY;
-    const to = process.env.CONTACT_TO_EMAIL;
-    if (apiKey && to) {
-      const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-      const mail = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: process.env.CONTACT_FROM_EMAIL || "itWADURA Website <onboarding@resend.dev>",
-          to: [to],
-          reply_to: body.email.trim(),
-          subject: `New enquiry: ${body.service} from ${body.name.trim()}`,
-          html: `<h2>New website enquiry</h2>
-            <p><b>Name:</b> ${esc(body.name.trim())}</p>
-            <p><b>Business:</b> ${esc(body.businessName?.trim() || "Not provided")}</p>
-            <p><b>Email:</b> ${esc(body.email.trim())}</p>
-            <p><b>Phone:</b> ${esc(body.phone?.trim() || "Not provided")}</p>
-            <p><b>Service:</b> ${esc(body.service)}</p>
-            <p><b>Project size:</b> ${esc(body.budget || "Not sure yet")}</p>
-            <p><b>Message:</b><br/>${esc(body.message.trim()).replace(/\n/g, "<br/>")}</p>`,
-        }),
-      });
-      if (!mail.ok) {
-        console.error("[itWADURA_EMAIL_FAILED]:", mail.status, await mail.text());
-        return NextResponse.json(
-          { success: false, error: "We could not send your message. Please email us at deeghayuarandara12@gmail.com." },
-          { status: 502 }
-        );
+    const reader = request.body?.getReader();
+    if (!reader) return fail("Please provide your enquiry.", 400);
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return fail("Your enquiry is too long.", 413);
       }
+      chunks.push(value);
     }
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    input = JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    return fail("Please provide a valid enquiry.", 400);
+  }
 
-    return NextResponse.json(
-      {
-        success: true,
-        message: "Thank you for reaching out. We have received your inquiry and will reply within one business day.",
-      },
-      { status: 200 }
-    );
-  } catch (err: unknown) {
-    console.error("[itWADURA_CONTACT_ERROR]:", err);
-    return NextResponse.json(
-      {
-        success: false,
-        error: "An unexpected error occurred while transmitting your request. Please try again or email us directly.",
-      },
-      { status: 500 }
-    );
+  if (!input || typeof input !== "object" || Array.isArray(input)) return fail("Please provide a valid enquiry.", 400);
+  const body = input as Record<string, unknown>;
+  const fields = ["name", "businessName", "email", "phone", "service", "budget", "message"] as const;
+  if (fields.some((field) => body[field] !== undefined && typeof body[field] !== "string")) return fail("Please check the details you entered.", 400);
+  const get = (field: typeof fields[number]) => ((body[field] as string | undefined) ?? "").trim();
+  const name = get("name"), businessName = get("businessName"), email = get("email"), phone = get("phone"), service = get("service"), budget = get("budget"), message = get("message");
+  if (!name || name.length > 100) return fail("Please enter a name of up to 100 characters.", 400);
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please provide a valid email address.", 400);
+  if (!CONTACT_SERVICES.some((item) => item.value === service)) return fail("Please select a service category.", 400);
+  if (budget && !CONTACT_BUDGET_TIERS.includes(budget)) return fail("Please select a valid project size.", 400);
+  if (message.length < 5 || message.length > 5000 || businessName.length > 150 || phone.length > 40) return fail("Please check your project details and try again.", 400);
+  if (/[\r\n]/.test(name + email + service)) return fail("Please check the details you entered.", 400);
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.CONTACT_TO_EMAIL;
+  if (!apiKey || !to) {
+    console.error("[CONTACT_DELIVERY_NOT_CONFIGURED]");
+    return fail(`We could not send your message. ${fallback}`, 503);
+  }
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(10_000),
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM_EMAIL || "itWADURA Website <onboarding@resend.dev>",
+        to: [to], reply_to: email, subject: `New enquiry: ${service} from ${name}`,
+        html: `<h2>New website enquiry</h2><p><b>Name:</b> ${escapeHtml(name)}</p><p><b>Business:</b> ${escapeHtml(businessName || "Not provided")}</p><p><b>Email:</b> ${escapeHtml(email)}</p><p><b>Phone:</b> ${escapeHtml(phone || "Not provided")}</p><p><b>Service:</b> ${escapeHtml(service)}</p><p><b>Project size:</b> ${escapeHtml(budget || "Not sure yet")}</p><p><b>Message:</b><br/>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>`,
+      }),
+    });
+    if (!response.ok) {
+      console.error("[CONTACT_DELIVERY_FAILED]", response.status);
+      return fail(`We could not send your message. ${fallback}`, 502);
+    }
+    return NextResponse.json({ success: true, message: "Thank you for reaching out. We have received your inquiry and will reply within one business day." });
+  } catch {
+    console.error("[CONTACT_DELIVERY_UNAVAILABLE]");
+    return fail(`We could not send your message. ${fallback}`, 502);
   }
 }
