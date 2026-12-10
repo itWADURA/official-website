@@ -4,7 +4,7 @@ The production project is `official-website` in the Vercel workspace `anuja-jaya
 
 ## Current observations
 
-On 10 December 2026, the Vercel project environment-variable list returned no entries. In the current implementation, missing Resend settings prevent email delivery while the contact endpoint can still return success. Fix the endpoint and configure a verified sender, recipient, and provider credentials before relying on the form. Do not send real customer data in a test.
+On 10 December 2026, the Vercel project environment-variable list returned no entries. The production implementation observed at that time could return success without sending email when Resend settings were missing. PR #17 changes the endpoint to report delivery failure; it still requires a verified sender, recipient, and provider credentials before the form can deliver enquiries. Do not send real customer data in a test.
 
 ## Deployment verification
 
