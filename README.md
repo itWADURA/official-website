@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# itWADURA official website
 
-## Getting Started
+Marketing and portfolio website for itWADURA, built with Next.js App Router, React, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Getting started
 
-```bash
+Install dependencies and start the development server:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Copy `.env.example` to `.env.local` to configure optional integrations. Restart the development server after changing environment variables.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server. |
+| `npm run lint` | Run ESLint. |
+| `npm run build` | Create a production build and run TypeScript checks. |
+| `npm start` | Serve a completed production build. |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/page.tsx` assembles the homepage sections in `app/components/templates`.
+- `app/work/[slug]/page.tsx` generates case studies from the projects in `lib/constants.ts`.
+- `lib/constants.ts` holds navigation, services, industries, FAQs, and portfolio content. Add verified client quotes in `lib/testimonials.ts`; the section is hidden while the list is empty.
+- `app/api/contact` handles quote requests; `app/api/github-activity` provides GitHub activity with fallback data.
+- `app/layout.tsx`, `app/robots.ts`, `app/sitemap.ts`, and `app/opengraph-image.tsx` define site metadata and search/social assets.
+- `public/brand` contains the logo pack and its usage guidance; `public/work` contains portfolio screenshots.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Configuration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL for metadata, sitemap, and robots. Defaults to `https://itwadura.com`. |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp number in international format. WhatsApp links are hidden if unset. |
+| `RESEND_API_KEY` | Resend API key for enquiry email delivery. |
+| `CONTACT_TO_EMAIL` | Recipient for enquiry emails. |
+| `CONTACT_FROM_EMAIL` | Optional sender; defaults to Resend's onboarding sender. |
+| `GITHUB_TOKEN` | Optional token for the GitHub activity endpoint. |
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact endpoint logs enquiries and reports success when either `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing; it does not send an email in that case. Configure both for email delivery. The GitHub activity endpoint returns fallback entries if the API request fails or yields no matching activity.
