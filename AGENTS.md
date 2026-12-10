@@ -16,5 +16,5 @@ This is the itWADURA marketing and portfolio website (Next.js App Router, React,
 - Inspect the working tree and relevant code first; do not discard unrelated changes.
 - Keep changes scoped, preserve public URLs and factual claims, and do not invent testimonials or results.
 - Never commit secrets or log enquiry contents. Do not deploy, merge, or change production configuration without authorization.
-- Run `npm run lint` and `npm run build` for code changes; use focused tests and browser checks for affected user flows. Document any checks not run.
-- Read `docs/maintainer-guide.md` only when setup, deployment, or integrations are relevant.
+- Run `npm run lint`, `npm run build`, and `npm run test:e2e` for code changes; add focused tests for affected user flows. Document any checks not run.
+- Read `docs/maintainer-guide.md` only when setup, deployment, or integrations are relevant; read `docs/dependency-security.md` when changing dependencies.
