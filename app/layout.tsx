@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { ConsoleNotice } from "./components/layout/console-notice";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const display = Plus_Jakarta_Sans({ variable: "--font-display", subsets: ["latin"], weight: ["600", "700", "800"], display: "swap" });
@@ -61,6 +62,7 @@ export default function RootLayout({
             }),
           }}
         />
+        <ConsoleNotice />
         {children}
       </body>
     </html>
