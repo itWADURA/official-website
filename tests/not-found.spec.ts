@@ -9,3 +9,19 @@ test("unknown routes offer a way home", async ({ page }) => {
     await expect(page).toHaveURL("/");
   }
 });
+
+test("footer reaches the bottom of a tall viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1800 });
+  for (const path of ["/not-a-page", "/work/not-a-project"]) {
+    await page.goto(path);
+    const bottom = await page.locator("footer").evaluate((footer) => footer.getBoundingClientRect().bottom);
+    expect(bottom).toBeGreaterThanOrEqual(1800);
+  }
+});
+
+test("case study footer reaches the bottom on tall screens", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 4000 });
+  await page.goto("/work/ciamox");
+  const bottom = await page.locator("footer").evaluate((footer) => footer.getBoundingClientRect().bottom);
+  expect(bottom).toBeGreaterThanOrEqual(4000);
+});
