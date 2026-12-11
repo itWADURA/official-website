@@ -1,11 +1,11 @@
 # Content and rights review
 
-The owner confirmed that itWADURA owns its original branding and content, and that the repository should remain without an open-source license for now.
+The owner confirmed that itWADURA owns its original branding and content, and that the repository should remain without an open-source license for now. Permission was also confirmed to display the names, screenshots, and links for Ciamox, Solar Analytics, Stones & Stories with Oshadi, and Salon Sonali.
 
 Items requiring further confirmation before the website's public claims and policies can be considered complete:
 
-- Confirm the business's legal identity and review rights to third-party assets, screenshots, and portfolio material.
-- Verify each project description and the right to show its screenshot and link to its live site; do not invent client results or testimonials.
+- Confirm the appropriate owner identity for public notices and review rights to other third-party assets.
+- Verify the accuracy of each project description; do not invent client results or testimonials.
 - Confirm the contact inbox and whether a one-business-day response is realistic. The current enquiry delivery configuration is not established; see the contact reliability work.
 - Review the confidentiality statement against actual handling of enquiry data, provider processing, logs, retention, and access controls.
 - Confirm the copyright holder and preferred notice. The footer currently displays the current year and `itWADURA. All rights reserved.`
