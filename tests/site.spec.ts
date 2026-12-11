@@ -4,6 +4,7 @@ test("homepage and case study are available", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   expect((await page.goto("/"))?.status()).toBe(200);
+  await expect(page.locator('a[href="mailto:info@itwadura.com"]')).toHaveCount(2);
   await expect(page.getByRole("heading", { name: /what do you need help with/i })).toBeVisible();
   expect((await page.goto("/work/ciamox"))?.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "Ciamox" })).toBeVisible();

@@ -16,8 +16,8 @@ export const Footer: React.FC = () => (
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
             Websites, business software and automation that help growing businesses win more customers.
           </p>
-          <a href="mailto:deeghayuarandara12@gmail.com" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#ff9a4d]">
-            <Mail className="h-4 w-4" /> deeghayuarandara12@gmail.com
+          <a href="mailto:info@itwadura.com" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#ff9a4d]">
+            <Mail className="h-4 w-4" /> info@itwadura.com
           </a>
         </div>
 

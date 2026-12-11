@@ -18,6 +18,7 @@ export default defineConfig({
     command: "npm start -- --port 3217",
     url: "http://127.0.0.1:3217",
     reuseExistingServer: false,
+    env: { ...process.env, CLOUDFLARE_EMAIL_API_TOKEN: "", CLOUDFLARE_ACCOUNT_ID: "", CONTACT_FROM_EMAIL: "" },
     timeout: 30_000,
   },
 });

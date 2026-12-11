@@ -37,9 +37,9 @@ Open [http://localhost:3000](http://localhost:3000). Copy `.env.example` to `.en
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL for metadata, sitemap, and robots. Defaults to `https://www.itwadura.com`. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp number in international format. WhatsApp links are hidden if unset. |
-| `RESEND_API_KEY` | Resend API key for enquiry email delivery. |
-| `CONTACT_TO_EMAIL` | Recipient for enquiry emails. |
-| `CONTACT_FROM_EMAIL` | Optional sender; defaults to Resend's onboarding sender. |
+| `CLOUDFLARE_EMAIL_API_TOKEN` | Server-only API token scoped to Cloudflare Email Sending. |
+| `CLOUDFLARE_ACCOUNT_ID` | Account ID for the Cloudflare Email Sending account. |
+| `CONTACT_FROM_EMAIL` | Sender address on a domain onboarded for Cloudflare Email Sending. |
 | `GITHUB_TOKEN` | Optional token for the GitHub activity endpoint. |
 
-The contact endpoint logs enquiries and reports success when either `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing; it does not send an email in that case. Configure both for email delivery. The GitHub activity endpoint returns fallback entries if the API request fails or yields no matching activity.
+The contact endpoint sends through Cloudflare Email Sending to `info@itwadura.com`, where the existing routing Worker forwards to both team inboxes. Cloudflare's free sending plan requires this destination to be verified and the sender domain to be onboarded. Configure all three values in the deployment environment; never commit the token. An unconfigured or failed delivery returns an error and enquiries are not logged. Production configuration and end-to-end delivery must be verified before relying on the form. The GitHub activity endpoint returns fallback entries if the API request fails or yields no matching activity.
