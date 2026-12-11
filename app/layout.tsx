@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const display = Plus_Jakarta_Sans({ variable: "--font-display", subsets: ["latin"], weight: ["600", "700", "800"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://itwadura.com";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE),
+  metadataBase: new URL(SITE_URL),
   title: "itWADURA | Websites & Software That Bring You More Customers",
   description:
     "We design and build websites, business software and automation for restaurants, salons, shops and growing businesses. Get a free quote today.",
@@ -32,6 +31,7 @@ export const metadata: Metadata = {
     description:
       "We design and build websites, business software and automation for restaurants, salons, shops and growing businesses.",
     type: "website",
+    url: "/",
     locale: "en_US",
     siteName: "itWADURA",
   },
@@ -53,8 +53,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "itWADURA",
-              url: SITE,
-              logo: `${SITE}/itWadura-logo.png`,
+              url: SITE_URL,
+              logo: `${SITE_URL}/itWadura-logo.png`,
               sameAs: ["https://github.com/itWADURA"],
               description:
                 "Web development, business management software and automation solutions.",

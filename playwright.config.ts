@@ -17,7 +17,7 @@ export default defineConfig({
   webServer: {
     command: "npm start -- --port 3217",
     url: "http://127.0.0.1:3217",
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 30_000,
   },
 });
