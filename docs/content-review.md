@@ -9,7 +9,7 @@ Items requiring further confirmation before the website's public claims and poli
 - Confirm the contact inbox and delivery configuration in the separate email sprint; see the contact reliability work.
 - Design and verify enquiry handling, provider processing, logs, retention, and access controls to support the confirmed confidentiality commitment.
 - Confirm the copyright holder and preferred notice. The footer currently displays the current year and `itWADURA. All rights reserved.`
-- Decide what privacy and other public-facing policies are appropriate for the actual operations and applicable jurisdictions; obtain professional advice where needed.
+- Draft the privacy policy after the separate email-service sprint establishes data handling, as requested by the owner. Assess any other applicable public-facing policies and obtain professional advice where needed.
 - Keep the current no-open-source-license decision under review. Public visibility alone does not establish a license.
 
 Do not publish specific privacy or legal claims until the underlying practice and wording have been reviewed by the owner.
