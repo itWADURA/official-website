@@ -42,4 +42,4 @@ Open [http://localhost:3000](http://localhost:3000). Copy `.env.example` to `.en
 | `CONTACT_FROM_EMAIL` | Optional sender; defaults to Resend's onboarding sender. |
 | `GITHUB_TOKEN` | Optional token for the GitHub activity endpoint. |
 
-The contact endpoint returns an error when either `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing. Configure both for email delivery. It does not log enquiry contents. The GitHub activity endpoint returns fallback entries if the API request fails or yields no matching activity.
+The contact endpoint returns an error when either `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing. It does not log enquiry contents. Production form delivery is not configured; the existing Cloudflare Email Routing rule forwards direct mail to `info@itwadura.com` to two verified team inboxes, but does not itself send form submissions. Configure and test a sending provider separately before relying on the form. The GitHub activity endpoint returns fallback entries if the API request fails or yields no matching activity.

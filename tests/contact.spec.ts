@@ -47,5 +47,7 @@ test("HTTP endpoint validates input and reports unavailable delivery", async ({ 
   expect(invalid.status()).toBe(400);
   const unconfigured = await http.post("/api/contact", { data: payload });
   expect(unconfigured.status()).toBe(503);
-  expect((await unconfigured.json()).success).toBe(false);
+  const result = await unconfigured.json();
+  expect(result.success).toBe(false);
+  expect(result.error).toContain("info@itwadura.com");
 });

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { CONTACT_BUDGET_TIERS, CONTACT_SERVICES } from "@/lib/constants";
 
 const MAX_BODY_BYTES = 16_384;
-const fallback = "Please email us at deeghayuarandara12@gmail.com.";
+const fallback = "Please email us at info@itwadura.com.";
 const fail = (error: string, status: number) => NextResponse.json({ success: false, error }, { status });
 const escapeHtml = (value: string) => value.replace(/[&<>"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]!);
 

@@ -90,8 +90,8 @@ export const ContactTemplate: React.FC = () => {
           </ul>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href="mailto:deeghayuarandara12@gmail.com" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/10">
-              <Mail className="h-4 w-4" /> deeghayuarandara12@gmail.com
+            <a href="mailto:info@itwadura.com" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/10">
+              <Mail className="h-4 w-4" /> info@itwadura.com
             </a>
             {WHATSAPP && (
               <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1fb957]">
