@@ -1,9 +1,17 @@
 # Releases
 
-A release is a reviewed snapshot of the website code, not proof that a deployment has passed production checks. The existing package version is 0.1.0 and no release or tag currently exists. The owner selected v0.7.0 as the first published release; the release PR will update the package version and lockfile. Tags are intended to use the `vX.Y.Z` format. The bootstrap commit excludes the pre-existing non-conventional history from generated notes. The manifest retains 0.1.0 as the current package baseline until the first release PR updates it.
+A GitHub release records a reviewed code snapshot; it does not deploy the website. The first release is planned as `v0.7.0`. No tag or release is created when the release workflow or its pull request is merged.
 
-Use conventional commit messages for changes intended to appear in release notes: `fix:` for fixes, `feat:` for features, and `!` or `BREAKING CHANGE:` for breaking changes. Keep other maintenance commits descriptive. Release Please can prepare a version and changelog PR for review; never merge a release PR without the owner's approval.
+## Prepare
 
-A dry run against the existing main-branch history found no parseable conventional commits and would open no release PR. A second dry run on the release branch loaded the manifest and baseline and found no user-facing commits to release. Future merged commits must follow the convention. The initial workflow is manual and has GitHub release creation disabled. Before enabling automatic operation, validate it in a safe environment, confirm branch rules, release history, and token permissions. Remove the one-time `release-as` override after the first release PR is merged so later releases can advance normally. Release Please's default GitHub token may not trigger other workflows on its PRs; use an appropriately scoped GitHub App or other approved credential and verify CI rather than bypassing required checks.
+1. Make changes through reviewed pull requests and merge only with the owner's approval. Update `package.json` and `package-lock.json` together in a reviewed PR before each release. The version must be a stable semantic version such as `0.7.0`.
+2. Confirm the desired code is on `main`, check the Vercel deployment separately, and review the version and release notes context.
+3. In GitHub Actions, run **Publish release** on `main` with the version and **dry_run** enabled. The workflow runs lint, build, and Playwright, then validates the version, main commit, and tag availability without publishing.
 
-A merge to main and the resulting Vercel deployment are separate from a GitHub release. Verify production after any authorized deployment. Roll back through Vercel to a previously verified deployment if needed, and record the reason; do not assume a tag alone changes production.
+## Publish
+
+With the owner's authorization, run the same workflow on `main`, enter the version, and set **dry_run** to false. The workflow reruns the checks, verifies the tested commit is still the tip of `main`, creates an annotated `vX.Y.Z` tag, and publishes a GitHub release with generated notes. It never pushes to `main` or merges a PR. The default GitHub Actions token needs only repository contents write permission for the publish job; no separate GitHub App is needed.
+
+If the tag push succeeds but GitHub release creation fails, the tag may exist without a release. Inspect the tag and workflow logs; do not delete or move an existing tag automatically. If the tag points to the intended verified commit, create the missing release for that existing tag with `gh release create vX.Y.Z --verify-tag --generate-notes --latest`, with the owner's authorization. Otherwise investigate before taking action.
+
+A merge to `main` and the resulting Vercel deployment are separate from a GitHub release. Verify production after any authorized deployment. Roll back through Vercel to a previously verified deployment if needed, and record the reason; a tag alone does not change production.
