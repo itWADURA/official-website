@@ -4,7 +4,7 @@ Marketing and portfolio website for itWADURA, built with Next.js App Router, Rea
 
 ## Getting started
 
-Install dependencies and start the development server:
+Use Node 24 (also recorded in `.nvmrc`), then install dependencies and start the development server:
 
 ```sh
 npm ci
