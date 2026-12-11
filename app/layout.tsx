@@ -1,3 +1,4 @@
+import { ConsoleNotice } from "./components/layout/console-notice";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
@@ -61,6 +62,7 @@ export default function RootLayout({
             }),
           }}
         />
+        <ConsoleNotice />
         {children}
       </body>
     </html>
