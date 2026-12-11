@@ -1,12 +1,12 @@
 # Content and rights review
 
-The owner confirmed that itWADURA owns its original branding and content, and that the repository should remain without an open-source license for now. Permission was also confirmed to display the names, screenshots, and links for Ciamox, Solar Analytics, Stones & Stories with Oshadi, and Salon Sonali.
+The owner confirmed that itWADURA owns its original branding and content, and that the repository should remain without an open-source license for now. Permission was also confirmed to display the names, screenshots, and links for Ciamox, Solar Analytics, Stones & Stories with Oshadi, and Salon Sonali. The owner confirmed the team can promise a reply within one business day once enquiry delivery is configured.
 
 Items requiring further confirmation before the website's public claims and policies can be considered complete:
 
 - Confirm the appropriate owner identity for public notices and review rights to other third-party assets.
 - Verify the accuracy of each project description; do not invent client results or testimonials.
-- Confirm the contact inbox and whether a one-business-day response is realistic. The current enquiry delivery configuration is not established; see the contact reliability work.
+- Confirm the contact inbox and delivery configuration in the separate email sprint; see the contact reliability work.
 - Review the confidentiality statement against actual handling of enquiry data, provider processing, logs, retention, and access controls.
 - Confirm the copyright holder and preferred notice. The footer currently displays the current year and `itWADURA. All rights reserved.`
 - Decide what privacy and other public-facing policies are appropriate for the actual operations and applicable jurisdictions; obtain professional advice where needed.
