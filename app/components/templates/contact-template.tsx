@@ -145,6 +145,7 @@ export const ContactTemplate: React.FC = () => {
                                 key={s.value}
                                 type="button"
                                 onClick={() => setData({ ...data, service: s.value })}
+                                aria-pressed={on}
                                 className={`flex items-center gap-4 rounded-2xl border-2 p-4 text-left transition-all ${
                                   on ? "border-[#ff7a1a] bg-[#fff3e8]" : "border-[rgba(11,27,51,0.09)] hover:border-[#193b63]/40"
                                 }`}
@@ -172,7 +173,7 @@ export const ContactTemplate: React.FC = () => {
                           <span className="block text-xs font-semibold tracking-wide text-[#193b63]">Rough size of the project</span>
                           <div className="mt-2 flex flex-wrap gap-2">
                             {CONTACT_BUDGET_TIERS.map((b) => (
-                              <button key={b} type="button" onClick={() => setData({ ...data, budget: b })}
+                              <button key={b} type="button" aria-pressed={data.budget === b} onClick={() => setData({ ...data, budget: b })}
                                 className={`rounded-full border px-4 py-2 text-sm font-medium transition ${data.budget === b ? "border-[#0b1b33] bg-[#0b1b33] text-white" : "border-[rgba(11,27,51,0.14)] text-[#0b1b33] hover:border-[#ff7a1a]"}`}>
                                 {b}
                               </button>
@@ -191,7 +192,7 @@ export const ContactTemplate: React.FC = () => {
                           <Input id="phone" type="tel" label="Phone / WhatsApp" placeholder="Optional" value={data.phone} onChange={(e) => setData({ ...data, phone: e.target.value })} />
                         </div>
                         {status === "error" && (
-                          <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                          <div role="alert" className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                             <AlertCircle className="h-4 w-4 shrink-0" /> {msg}
                           </div>
                         )}
