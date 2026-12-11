@@ -6,7 +6,8 @@ Items requiring further confirmation before the website's public claims and poli
 
 - Confirm the appropriate owner identity for public notices and review rights to other third-party assets.
 - Verify the accuracy of each project description; do not invent client results or testimonials.
-- Confirm the contact inbox and delivery configuration in the separate email sprint; see the contact reliability work.
+- `info@itwadura.com` now routes through a Cloudflare Email Worker to the two verified team Gmail addresses. Cloudflare recorded two forwarding events for a test; the team also confirmed receipt in one inbox. Inbox placement for the second recipient remains to be confirmed.
+- The website contact form is separate from inbound forwarding: its delivery provider is not configured. Complete and test form delivery in the contact reliability work before relying on the response-time promise for form enquiries.
 - Design and verify enquiry handling, provider processing, logs, retention, and access controls to support the confirmed confidentiality commitment.
 - Confirm the copyright holder and preferred notice. The footer currently displays the current year and `itWADURA. All rights reserved.`
 - Draft the privacy policy after the separate email-service sprint establishes data handling, as requested by the owner. Assess any other applicable public-facing policies and obtain professional advice where needed.
