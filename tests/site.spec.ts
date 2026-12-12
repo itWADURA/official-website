@@ -1,5 +1,15 @@
 import { expect, test } from "@playwright/test";
 
+test("tablet navigation stays usable without crowding the header", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Toggle menu" });
+  await expect(menu).toBeVisible();
+  await menu.click();
+  await expect(menu).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("header").getByRole("link", { name: "Services", exact: true })).toBeVisible();
+});
+
 test("homepage and case study are available", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
