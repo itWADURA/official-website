@@ -182,7 +182,7 @@ const Frame: React.FC<{ src: string; domain: string; className?: string; z: numb
       <span className="h-2 w-2 rounded-full bg-[#f87171]/80" />
       <span className="h-2 w-2 rounded-full bg-[#fbbf24]/80" />
       <span className="h-2 w-2 rounded-full bg-[#34d399]/80" />
-      <span className="ml-2 truncate font-mono text-[9px] text-[#5b6678]">{domain}</span>
+      <span className="ml-2 truncate font-mono text-[9px] text-[#334155]">{domain}</span>
     </div>
     <div className="relative aspect-[16/10]">
       <Image src={src} alt="" fill sizes="400px" className="object-cover object-top" />

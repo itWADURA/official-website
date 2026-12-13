@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, Loader2, Mail, Clock, Globe,
   ShoppingBag, Layout, Zap, HelpCircle, ShieldCheck, MessageCircle,
@@ -21,15 +21,29 @@ export const ContactTemplate: React.FC = () => {
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [msg, setMsg] = useState("");
+  const focusNextStep = useRef(false);
+
+  const focusStepHeading = (heading: HTMLHeadingElement | null) => {
+    if (heading && focusNextStep.current) {
+      focusNextStep.current = false;
+      heading.focus();
+    }
+  };
+
+  const goToStep = (nextStep: number) => {
+    focusNextStep.current = true;
+    setStep(nextStep);
+  };
 
   useEffect(() => {
     const onQuote = (e: Event) => {
       setData((d) => ({ ...d, service: (e as CustomEvent<string>).detail }));
+      if (step === 0) focusNextStep.current = true;
       setStep((s) => (s === 0 ? 1 : s));
     };
     window.addEventListener(QUOTE_EVENT, onQuote);
     return () => window.removeEventListener(QUOTE_EVENT, onQuote);
-  }, []);
+  }, [step]);
 
   const canNext =
     step === 0 ? !!data.service : step === 1 ? data.message.trim().length > 4 : !!data.name.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
@@ -109,7 +123,7 @@ export const ContactTemplate: React.FC = () => {
                 <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring" }} className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                   <CheckCircle2 className="h-8 w-8" />
                 </motion.div>
-                <h3 className="mt-5 text-2xl font-extrabold text-[#0b1b33]">Thank you, we&apos;ve got it!</h3>
+                <h3 tabIndex={-1} ref={(heading) => heading?.focus()} className="mt-5 text-2xl font-extrabold text-[#0b1b33]">Thank you, we&apos;ve got it!</h3>
                 <p className="mx-auto mt-2 max-w-md text-[#5b6678]">{msg}</p>
                 {WHATSAPP && (
                   <a href={`https://wa.me/${WHATSAPP}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25d366] px-6 py-3 text-sm font-semibold text-white">
@@ -135,7 +149,7 @@ export const ContactTemplate: React.FC = () => {
                   <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.25 }}>
                     {step === 0 && (
                       <div>
-                        <h3 className="text-2xl font-extrabold text-[#0b1b33]">What do you need help with?</h3>
+                        <h3 tabIndex={-1} ref={focusStepHeading} className="text-2xl font-extrabold text-[#0b1b33]">What do you need help with?</h3>
                         <div className="mt-6 grid gap-3 sm:grid-cols-2">
                           {CONTACT_SERVICES.map((s) => {
                             const Icon = ICONS[s.icon];
@@ -145,6 +159,7 @@ export const ContactTemplate: React.FC = () => {
                                 key={s.value}
                                 type="button"
                                 onClick={() => setData({ ...data, service: s.value })}
+                                aria-pressed={on}
                                 className={`flex items-center gap-4 rounded-2xl border-2 p-4 text-left transition-all ${
                                   on ? "border-[#ff7a1a] bg-[#fff3e8]" : "border-[rgba(11,27,51,0.09)] hover:border-[#193b63]/40"
                                 }`}
@@ -165,14 +180,14 @@ export const ContactTemplate: React.FC = () => {
 
                     {step === 1 && (
                       <div className="space-y-5">
-                        <h3 className="text-2xl font-extrabold text-[#0b1b33]">Tell us a little about it</h3>
+                        <h3 tabIndex={-1} ref={focusStepHeading} className="text-2xl font-extrabold text-[#0b1b33]">Tell us a little about it</h3>
                         <Input id="businessName" label="Business name (optional)" placeholder="e.g. Sunrise Café" value={data.businessName} onChange={(e) => setData({ ...data, businessName: e.target.value })} />
-                        <Textarea id="message" label="What would you like to achieve? *" placeholder="e.g. I want customers to book online and see my menu and prices…" value={data.message} onChange={(e) => setData({ ...data, message: e.target.value })} />
+                        <Textarea id="message" required label="What would you like to achieve? *" placeholder="e.g. I want customers to book online and see my menu and prices…" value={data.message} onChange={(e) => setData({ ...data, message: e.target.value })} />
                         <div>
                           <span className="block text-xs font-semibold tracking-wide text-[#193b63]">Rough size of the project</span>
                           <div className="mt-2 flex flex-wrap gap-2">
                             {CONTACT_BUDGET_TIERS.map((b) => (
-                              <button key={b} type="button" onClick={() => setData({ ...data, budget: b })}
+                              <button key={b} type="button" aria-pressed={data.budget === b} onClick={() => setData({ ...data, budget: b })}
                                 className={`rounded-full border px-4 py-2 text-sm font-medium transition ${data.budget === b ? "border-[#0b1b33] bg-[#0b1b33] text-white" : "border-[rgba(11,27,51,0.14)] text-[#0b1b33] hover:border-[#ff7a1a]"}`}>
                                 {b}
                               </button>
@@ -184,14 +199,14 @@ export const ContactTemplate: React.FC = () => {
 
                     {step === 2 && (
                       <div className="space-y-5">
-                        <h3 className="text-2xl font-extrabold text-[#0b1b33]">Where can we reach you?</h3>
-                        <Input id="name" label="Your name *" placeholder="Your full name" value={data.name} onChange={(e) => setData({ ...data, name: e.target.value })} />
+                        <h3 tabIndex={-1} ref={focusStepHeading} className="text-2xl font-extrabold text-[#0b1b33]">Where can we reach you?</h3>
+                        <Input id="name" required label="Your name *" placeholder="Your full name" value={data.name} onChange={(e) => setData({ ...data, name: e.target.value })} />
                         <div className="grid gap-5 sm:grid-cols-2">
-                          <Input id="email" type="email" label="Email *" placeholder="you@company.com" value={data.email} onChange={(e) => setData({ ...data, email: e.target.value })} />
+                          <Input id="email" type="email" required label="Email *" placeholder="you@company.com" value={data.email} onChange={(e) => setData({ ...data, email: e.target.value })} />
                           <Input id="phone" type="tel" label="Phone / WhatsApp" placeholder="Optional" value={data.phone} onChange={(e) => setData({ ...data, phone: e.target.value })} />
                         </div>
                         {status === "error" && (
-                          <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                          <div role="alert" className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                             <AlertCircle className="h-4 w-4 shrink-0" /> {msg}
                           </div>
                         )}
@@ -203,7 +218,7 @@ export const ContactTemplate: React.FC = () => {
                 <div className="mt-8 flex items-center justify-between">
                   <button
                     type="button"
-                    onClick={() => setStep(step - 1)}
+                    onClick={() => goToStep(step - 1)}
                     className={`inline-flex items-center gap-1.5 text-sm font-semibold text-[#5b6678] hover:text-[#0b1b33] ${step === 0 ? "invisible" : ""}`}
                   >
                     <ArrowLeft className="h-4 w-4" /> Back
@@ -212,7 +227,7 @@ export const ContactTemplate: React.FC = () => {
                     <button
                       type="button"
                       disabled={!canNext}
-                      onClick={() => setStep(step + 1)}
+                      onClick={() => goToStep(step + 1)}
                       className="btn-cta inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white disabled:pointer-events-none disabled:opacity-40"
                     >
                       Continue <ArrowRight className="h-4 w-4" />
