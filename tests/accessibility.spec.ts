@@ -42,9 +42,19 @@ test("the enquiry wizard moves focus to each new step and the success message", 
   await expect(page.getByRole("heading", { name: "Where can we reach you?" })).toBeFocused();
   await expect(page.getByLabel("Your name")).toHaveAttribute("required", "");
   await expect(page.getByLabel("Email", { exact: false })).toHaveAttribute("required", "");
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page.getByRole("heading", { name: "Tell us a little about it" })).toBeFocused();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("heading", { name: "Where can we reach you?" })).toBeFocused();
   await page.getByLabel("Your name").fill("Test User");
   await page.getByLabel("Email", { exact: false }).fill("test@example.com");
   await page.route("**/api/contact", (route) => route.fulfill({ status: 200, json: { success: true, message: "Test sent." } }));
   await page.getByRole("button", { name: "Get my free quote" }).click();
   await expect(page.getByRole("heading", { name: "Thank you, we've got it!" })).toBeFocused();
+});
+
+test("a service quote moves focus to the preselected enquiry step", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Get a quote for this" }).click();
+  await expect(page.getByRole("heading", { name: "Tell us a little about it" })).toBeFocused();
 });
