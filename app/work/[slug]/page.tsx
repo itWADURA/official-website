@@ -42,9 +42,9 @@ export default async function CaseStudy({ params }: Props) {
   ].filter((s) => s.text);
 
   return (
-    <div className="min-h-screen bg-white text-[#111827]">
+    <div className="flex min-h-screen flex-col bg-white text-[#111827]">
       <Navbar />
-      <main className="mx-auto max-w-6xl px-6 pb-24 pt-32 lg:px-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-6 pb-24 pt-32 lg:px-8">
         <Link href="/#work" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#193b63] hover:underline">
           <ArrowLeft className="h-4 w-4" /> All work
         </Link>

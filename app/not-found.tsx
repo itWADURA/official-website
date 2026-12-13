@@ -5,9 +5,9 @@ import { Footer } from "@/app/components/layout/footer";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-white text-[#0b1b33]">
+    <div className="flex min-h-screen flex-col bg-white text-[#0b1b33]">
       <Navbar />
-      <main className="relative overflow-hidden px-6 pb-28 pt-36 sm:pb-36 sm:pt-44">
+      <main className="relative flex-1 overflow-hidden px-6 pb-28 pt-36 sm:pb-36 sm:pt-44">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 dot-grid opacity-60" />
         <div className="relative mx-auto max-w-6xl">
           <div aria-hidden="true" className="select-none font-[family-name:var(--font-display)] text-[clamp(7rem,26vw,20rem)] font-extrabold leading-none tracking-[-0.04em] text-[#e9f2f8]">404<span className="text-[#ff7a1a]">.</span></div>

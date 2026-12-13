@@ -49,7 +49,7 @@ export const Navbar: React.FC = () => {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) => {
             const id = link.href.replace("/#", "");
             const on = active === id;
@@ -74,7 +74,7 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Button href="/#contact" variant="primary" size="md" icon={<ArrowRight className="h-4 w-4" />}>
             Get a Free Quote
           </Button>
@@ -82,7 +82,7 @@ export const Navbar: React.FC = () => {
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="rounded-lg p-2 text-[#193b63] md:hidden"
+          className="rounded-lg p-2 text-[#193b63] lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={isOpen}
         >
@@ -93,7 +93,7 @@ export const Navbar: React.FC = () => {
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
 
       {isOpen && (
-        <div className="border-b border-[rgba(11,27,51,0.08)] bg-white px-6 pb-6 pt-2 shadow-xl md:hidden">
+        <div className="border-b border-[rgba(11,27,51,0.08)] bg-white px-6 pb-6 pt-2 shadow-xl lg:hidden">
           <div className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <Link
@@ -105,9 +105,9 @@ export const Navbar: React.FC = () => {
                 {link.name}
               </Link>
             ))}
-            <Button href="/#contact" variant="primary" size="lg" className="mt-5 w-full" onClick={() => setIsOpen(false)}>
+            <Link href="/#contact" className="btn-cta mt-5 inline-flex h-12 w-full items-center justify-center rounded-full px-7 text-base font-semibold text-white" onClick={() => setIsOpen(false)}>
               Get a Free Quote
-            </Button>
+            </Link>
           </div>
         </div>
       )}
