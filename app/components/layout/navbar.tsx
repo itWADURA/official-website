@@ -105,9 +105,9 @@ export const Navbar: React.FC = () => {
                 {link.name}
               </Link>
             ))}
-            <Button href="/#contact" variant="primary" size="lg" className="mt-5 w-full" onClick={() => setIsOpen(false)}>
+            <Link href="/#contact" className="btn-cta mt-5 inline-flex h-12 w-full items-center justify-center rounded-full px-7 text-base font-semibold text-white" onClick={() => setIsOpen(false)}>
               Get a Free Quote
-            </Button>
+            </Link>
           </div>
         </div>
       )}

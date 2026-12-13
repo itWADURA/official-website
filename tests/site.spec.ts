@@ -8,6 +8,9 @@ test("tablet navigation stays usable without crowding the header", async ({ page
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("header").getByRole("link", { name: "Services", exact: true })).toBeVisible();
+  await page.locator("header").getByRole("link", { name: "Get a Free Quote" }).click();
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await expect(page).toHaveURL(/#contact$/);
 });
 
 test("homepage and case study are available", async ({ page }) => {
